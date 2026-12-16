@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priprema za test iz sličnosti</title>
+<meta name="claude:search" content="Lekcija na srpskom za osnovnu školu, objašnjena od nule sa rečnikom pojmova i svakim računom razloženim na male korake: Talesova teorema, slični trouglovi, pravougli trougao sa visinom na hipotenuzu, kolinearne tačke i presek pravih. Svaka vrsta zadatka ima crtež, formule i primer rešen korak po korak, a na kraju su zadaci za vežbu sa skrivenim rešenjima. Izgleda kao sveska na kockice sa plavom i crvenom olovkom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fc,#111620);--grid:light-dark(#dde6f2,#1b2331);
+--ink:light-dark(#18213a,#e6ebf5);--mute:light-dark(#4c5878,#a9b4cc);
+--pen:light-dark(#1d4ed8,#8fb0ff);--red:light-dark(#c81e1e,#ff7d7d);
+--card:light-dark(#ffffff,#182030);--soft:light-dark(#eaf0fb,#1f2a3f);--line:light-dark(#c9d4e6,#2d3a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-color:var(--bg);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+background-size:24px 24px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0 0 .5em;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,46px)}
+h2{font-size:clamp(27px,3.6vw,36px);color:var(--pen)}
+h3{font-size:21px}
+p{margin:0 0 .9em;max-width:68ch}
+.lead{font-size:19px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px 10px;box-shadow:0 10px 30px rgb(0 0 0/.08);transform:rotate(-.6deg)}
+@media(prefers-reduced-motion:reduce){.sheet{transform:none}}
+.sheet h2{color:var(--red);font-size:22px;margin-bottom:.2em}
+.sheet dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px}
+.sheet dt{font-weight:800;padding:10px 0;border-top:1px dashed var(--line)}
+.sheet dd{margin:0;padding:10px 0;border-top:1px dashed var(--line)}
+@media(max-width:480px){.sheet dl{grid-template-columns:minmax(0,1fr)}.sheet dd{border-top:0;padding-top:0}}
+.f{font-weight:800;font-size:19px;color:var(--pen)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;max-width:1100px;margin:0 auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:2px solid var(--pen)}
+@media(max-width:900px){.nav{position:static}}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:15px;color:var(--mute);padding:6px 4px 0}
+svg text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink)}
+svg .p{stroke:var(--pen)}svg .r{stroke:var(--red)}svg .k{stroke:var(--ink)}
+svg text.tp{fill:var(--pen)}svg text.tr{fill:var(--red)}
+.box{background:var(--soft);border-radius:10px;padding:16px 18px;margin:0 0 1em}
+.box p:last-child{margin:0}
+.warn{background:var(--card);border:2px solid var(--red);border-radius:10px;padding:14px 18px;margin:0 0 1em}
+.warn b{color:var(--red)}
+ol.steps{list-style:none;padding:0;margin:0 0 1em;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 52px;border-bottom:1px dashed var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:var(--pen);color:var(--card);display:grid;place-items:center;font-weight:800}
+.ok{color:var(--red);font-weight:800}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 1em}
+.rules>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.rules .f{display:block;font-size:24px;margin-bottom:4px}
+.sq{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.sq span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:15px;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin:0 0 12px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+summary b{color:var(--pen)}
+details[open] summary{border-bottom:1px dashed var(--line);margin-bottom:10px}
+details .ans{padding-bottom:14px}
+.sec{border-top:1px solid var(--line)}
+.how{display:block;font-size:15px;color:var(--mute);margin-top:6px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+.how b{color:var(--ink)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:0 0 1.4em}
+.words>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.words b{display:block;color:var(--pen);font-size:18px}
+.pick{display:grid;gap:10px;margin:0}
+.pick a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--ink);text-decoration:none;min-height:44px}
+.pick a:hover,.pick a:focus-visible{outline:2px solid var(--pen)}
+.pick span:last-child{font-weight:800;color:var(--red);white-space:nowrap}
+footer{color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <h1>Sličnost trouglova: priprema za test</h1>
+   <p class="lead">Sve što treba za sutra, na jednom mestu, od same nule. Prvo nauči nekoliko reči, pa vidi kako da prepoznaš koji je zadatak. Svaki primer je rešen korak po korak, a svaki račun je razložen na male delove (piše „Kako se računa“).</p>
+   <p>Na kraju su zadaci za vežbu. Reši ih na papiru, pa tek onda otvori rešenje. Ceduljica desno (ili ispod, na telefonu) ima sve formule, pa se vrati na nju kad god zapneš.</p>
+  </div>
+  <div class="sheet" aria-label="Ceduljica sa svim formulama">
+   <h2>Ceduljica: sve formule</h2>
+   <dl>
+    <dt>Talesova teorema</dt>
+    <dd><span class="f"><span class="fr"><span>do 1. paralele</span><span>do 2. paralele</span></span> = <span class="fr"><span>1. paralela</span><span>2. paralela</span></span></span><br><small>sve se meri od vrha ugla</small></dd>
+    <dt>Slični trouglovi</dt>
+    <dd><span class="f">k = O : O₁</span><br><span class="f">a₁ = a : k</span>, isto za b₁ i c₁</dd>
+    <dt>Pravougli trougao</dt>
+    <dd><span class="f">h<sub>c</sub>² = p · q</span><br><span class="f">a² = c · p</span> &nbsp; <span class="f">b² = c · q</span><br><span class="f">c = p + q</span></dd>
+    <dt>Provera</dt>
+    <dd><span class="f">a² + b² = c²</span> (Pitagora)<br><span class="f">O = a + b + c</span> (obim)</dd>
+    <dt>Kolinearne tačke</dt>
+    <dd>leže na istoj pravoj</dd>
+   </dl>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Delovi lekcije"><div class="scroll">
+ <a href="#osnove">Pre svega</a><a href="#tacke">Tačke i prave</a><a href="#tales">Talesova teorema</a><a href="#slicni">Slični trouglovi</a><a href="#pravougli">Pravougli trougao</a><a href="#vezbaj">Vežbaj</a><a href="#pred-test">Pred test</a>
+</div></nav>
+
+<section id="osnove" class="band">
+ <div class="in">
+  <h2>0. Pre svega</h2>
+  <h3>Reči koje moraš da znaš</h3>
+  <div class="words"><div><b>Stranica</b>Jedna linija trougla. Trougao ima tri: a, b i c.</div><div><b>Obim (O)</b>Sve tri stranice sabrane: O = a + b + c.</div><div><b>Paralelne prave</b>Prave koje se nikad ne seku, kao šine na pruzi.</div><div><b>Razlomačka crta</b>Znači „podeljeno“. 6/3 je isto što i 6 : 3 = 2.</div><div><b>Proporcija</b>Dva razlomka koja su jednaka, na primer 1/2 = 3/6.</div><div><b>Kvadrat (²)</b>Broj puta sam sebe. 5² = 5 · 5 = 25.</div><div><b>Koren (√)</b>Obrnuto od kvadrata. √25 = 5, jer je 5 · 5 = 25.</div><div><b>Pravougli trougao</b>Ima jedan prav ugao, kao ćošak sveske.</div><div><b>Hipotenuza</b>Najduža stranica pravouglog trougla, preko puta pravog ugla.</div><div><b>Katete</b>Dve kraće stranice pravouglog trougla. One prave pravi ugao.</div></div>
+  <h3>Koji je ovo zadatak?</h3>
+  <p>Pročitaj zadatak i nađi šta u njemu piše. Onda znaš koje formule koristiš.</p>
+  <div class="pick"><a href="#tales"><span>Na slici su dve paralelne prave preko ugla i traži se x</span><span>Talesova teorema →</span></a><a href="#slicni"><span>U tekstu piše „sličan trougao“ i „obim“</span><span>Slični trouglovi →</span></a><a href="#pravougli"><span>U tekstu piše „pravougli trougao“ i „visina“ ili „hipotenuza“</span><span>Pravougli trougao →</span></a><a href="#tacke"><span>Pita šta su kolinearne tačke ili gde se seku prave</span><span>Tačke i prave →</span></a></div>
+ </div>
+</section>
+
+<section id="tacke" class="band sec">
+ <div class="in">
+  <h2>1. Kolinearne tačke i presek pravih</h2>
+  <div class="two">
+   <div>
+    <h3>Kolinearne i nekolinearne</h3>
+    <p><b>Kolinearne</b> tačke leže na istoj pravoj. Možeš da ih sve spojiš jednim potezom lenjira.</p>
+    <p><b>Nekolinearne</b> tačke ne leže sve na istoj pravoj. Najbolji primer su temena trougla.</p>
+    <div class="box">
+     <p><b>Odgovor za test (sa primerom):</b><br>Kolinearne tačke su tačke koje pripadaju istoj pravoj, na primer tačke A, B i C na pravoj p. Nekolinearne tačke ne pripadaju istoj pravoj, na primer temena trougla K, L i M.</p>
+    </div>
+    <p>Dve tačke su uvek kolinearne, jer kroz bilo koje dve tačke prolazi prava. Zato se pitanje uvek odnosi na tri ili više tačaka.</p>
+   </div>
+   <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="Levo tri tačke na jednoj pravoj, desno tri tačke koje čine trougao">
+     <line x1="10" y1="140" x2="190" y2="60" class="p" stroke-width="3"/>
+     <text x="178" y="48" class="tp">p</text>
+     <g fill="var(--red)"><circle cx="40" cy="126.7" r="6"/><circle cx="100" cy="100" r="6"/><circle cx="160" cy="73.3" r="6"/></g>
+     <text x="32" y="155">A</text><text x="94" y="128">B</text><text x="154" y="101">C</text>
+     <polygon points="250,150 370,150 300,60" fill="none" class="k" stroke-width="2" stroke-dasharray="6 6"/>
+     <g fill="var(--red)"><circle cx="250" cy="150" r="6"/><circle cx="370" cy="150" r="6"/><circle cx="300" cy="60" r="6"/></g>
+     <text x="236" y="176">K</text><text x="364" y="176">L</text><text x="293" y="46">M</text>
+     <text x="40" y="186" class="tp" font-size="15">kolinearne</text>
+     <text x="250" y="186" class="tr" font-size="15">nekolinearne</text>
+    </svg>
+   </figure>
+  </div>
+
+  <div class="two" style="margin-top:32px">
+   <figure>
+    <svg viewBox="0 0 400 210" role="img" aria-label="Tri prave a, b i c koje se seku u tačkama P, Q i R">
+     <line x1="10" y1="90" x2="390" y2="90" class="p" stroke-width="3"/>
+     <line x1="40" y1="10" x2="240" y2="200" class="k" stroke-width="3"/>
+     <line x1="360" y1="10" x2="160" y2="200" class="r" stroke-width="3"/>
+     <text x="374" y="80" class="tp">a</text><text x="50" y="22">b</text><text x="338" y="22" class="tr">c</text>
+     <g fill="var(--ink)"><circle cx="124.2" cy="90" r="6"/><circle cx="275.8" cy="90" r="6"/><circle cx="200" cy="162" r="6"/></g>
+     <text x="96" y="116">P</text><text x="290" y="116">Q</text><text x="194" y="196">R</text>
+    </svg>
+    <figcaption>P je presek pravih a i b. Q je presek pravih a i c. R je presek pravih b i c.</figcaption>
+   </figure>
+   <div>
+    <h3>U preseku kojih pravih je tačka?</h3>
+    <p>Presek dve prave je tačka u kojoj se one seku, odnosno tačka koja leži na obe prave.</p>
+    <ol class="steps">
+     <li>Nađi tačku na slici (npr. R).</li>
+     <li>Pogledaj koje linije prolaze baš kroz nju. Prati svaku do njenog imena, malog slova (a, b, c...).</li>
+     <li>Napiši odgovor: <b>Tačka R je u preseku pravih b i c.</b> Kraće se piše <span class="f">b ∩ c = {R}</span></li>
+    </ol>
+    <p>Pazi: tačka koja samo leži na jednoj pravoj (a ne na dve) nije presek.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="tales" class="band sec">
+ <div class="in">
+  <h2>2. Talesova teorema</h2>
+  <div class="two">
+   <div>
+    <p>Imaš ugao, tj. dve prave koje izlaze iz istog vrha. Preko njega idu dve <b>paralelne</b> prave. Tada se sve povećava u istom odnosu: koliko puta je krak duži do druge paralele, toliko puta je i druga paralela duža od prve.</p>
+    <div class="box">
+     <p class="f" style="white-space:normal"><span class="fr"><span>od vrha do 1. paralele</span><span>od vrha do 2. paralele</span></span> = <span class="fr"><span>1. paralela</span><span>2. paralela</span></span></p>
+    </div>
+    <div class="warn"><p><b>Najčešća greška:</b> od vrha do druge paralele nije samo x, nego <b>5 + x</b>. Uvek meri od vrha ugla, ceo komad.</p></div>
+   </div>
+   <figure>
+    <svg viewBox="0 0 400 270" role="img" aria-label="Ugao sa vrhom gore, presečen sa dve paralelne prave. Levi krak: 5 do prve paralele, pa x. Prva paralela 6, druga 7,5.">
+     <line x1="20" y1="140" x2="380" y2="140" class="k" stroke-width="2" stroke-dasharray="6 6"/>
+     <line x1="20" y1="240" x2="380" y2="240" class="k" stroke-width="2" stroke-dasharray="6 6"/>
+     <line x1="200" y1="20" x2="105" y2="250" class="k" stroke-width="3"/>
+     <line x1="200" y1="20" x2="320" y2="250" class="k" stroke-width="3"/>
+     <line x1="150.4" y1="140" x2="262.6" y2="140" class="p" stroke-width="5"/>
+     <line x1="109.1" y1="240" x2="314.8" y2="240" class="r" stroke-width="5"/>
+     <line x1="200" y1="20" x2="150.4" y2="140" class="p" stroke-width="5"/>
+     <line x1="150.4" y1="140" x2="109.1" y2="240" class="r" stroke-width="5"/>
+     <circle cx="200" cy="20" r="5" fill="var(--ink)"/><text x="210" y="24">vrh</text>
+     <text x="148" y="84" class="tp">5</text>
+     <text x="108" y="196" class="tr">x</text>
+     <text x="198" y="130" class="tp">6</text>
+     <text x="196" y="264" class="tr">7,5</text>
+    </svg>
+    <figcaption>Zadatak iz sveske. Plavo ide sa plavim, crveno se dodaje do druge paralele.</figcaption>
+   </figure>
+  </div>
+
+  <h3 style="margin-top:28px">Primer iz sveske: koliko je x?</h3>
+  <ol class="steps">
+   <li>Napiši šta znaš. Od vrha do 1. paralele: <b>5</b>. Od vrha do 2. paralele: <b>5 + x</b>. Prva paralela: <b>6</b>. Druga paralela: <b>7,5</b>.</li>
+   <li>Postavi proporciju: <span class="f"><span class="fr"><span>5</span><span>5 + x</span></span> = <span class="fr"><span>6</span><span>7,5</span></span></span><span class="how">Levo je krak, desno su paralele. Na obe strane je <b>gore ono što je bliže vrhu</b>, a dole ono što je dalje.</span></li>
+   <li>Pomnoži unakrsno, „u krst“ (vidi crtež ispod): <span class="f">6 · (5 + x) = 5 · 7,5</span>, pa je <span class="f">6 · (5 + x) = 37,5</span><span class="how"><b>Kako se računa 5 · 7,5:</b> 5 · 7 = 35 i 5 · 0,5 = 2,5. Zajedno 35 + 2,5 = 37,5.</span></li>
+   <li>Podeli obe strane sa 6: <span class="f">5 + x = 37,5 : 6 = 6,25</span><span class="how">Levo je 6 puta zagrada. Da ostane samo zagrada, i desnu stranu podeliš sa 6.<br><b>Kako se računa 37,5 : 6:</b> prvo 36 : 6 = 6. Ostalo je 1,5. Onda 1,5 : 6 = 0,25. Zajedno 6 + 0,25 = 6,25.</span></li>
+   <li>Oduzmi 5: <span class="f">x = 6,25 − 5 = 1,25</span><span class="how">Ono što je bilo „+ 5“ pređe na drugu stranu kao „− 5“.</span></li>
+  </ol>
+  <p><span class="ok">Provera:</span> 5 : 6,25 = 0,8 i 6 : 7,5 = 0,8. Isti broj, znači da je tačno.</p>
+  <div class="box"><p><b>Unakrsno množenje</b> radi kod svake proporcije. Pomnožiš brojeve koji su spojeni linijom iste boje:</p>
+   <svg viewBox="0 0 300 110" style="max-width:340px;width:100%;height:auto;display:block;margin:4px 0 10px" role="img" aria-label="5 kroz 5 plus x jednako 6 kroz 7,5, sa crvenom linijom od 6 do 5 plus x i plavom od 5 do 7,5">
+    <text x="58" y="36" font-size="24">5</text><line x1="20" y1="50" x2="120" y2="50" class="k" stroke-width="2"/><text x="32" y="82" font-size="24">5 + x</text>
+    <text x="142" y="58" font-size="24">=</text>
+    <text x="214" y="36" font-size="24" class="tr">6</text><line x1="180" y1="50" x2="270" y2="50" class="k" stroke-width="2"/><text x="204" y="82" font-size="24">7,5</text>
+    <line x1="80" y1="28" x2="200" y2="74" class="p" stroke-width="3" opacity=".7"/>
+    <line x1="120" y1="74" x2="206" y2="30" class="r" stroke-width="3" opacity=".7"/>
+   </svg>
+   <p>Crveno: <span class="f">6 · (5 + x)</span>. Plavo: <span class="f">5 · 7,5</span>. Ta dva su jednaka. Uopšteno: ako je <span class="f"><span class="fr"><span>a</span><span>b</span></span> = <span class="fr"><span>c</span><span>d</span></span></span>, onda je <span class="f">a · d = b · c</span>.</p></div>
+ </div>
+</section>
+
+<section id="slicni" class="band sec">
+ <div class="in">
+  <h2>3. Slični trouglovi</h2>
+  <div class="two">
+   <div>
+    <p>Slični trouglovi imaju isti oblik, samo su različite veličine. Kao ista slika, jednom uvećana, jednom umanjena.</p>
+    <p>Svaka stranica prvog trougla je <b>isti broj puta</b> veća (ili manja) od odgovarajuće stranice drugog. Taj broj se zove <b>koeficijent sličnosti k</b>. Obim se menja isto toliko puta.</p>
+    <div class="box"><p class="f" style="white-space:normal"><span class="fr"><span>a</span><span>a₁</span></span> = <span class="fr"><span>b</span><span>b₁</span></span> = <span class="fr"><span>c</span><span>c₁</span></span> = <span class="fr"><span>O</span><span>O₁</span></span> = k</p></div>
+   </div>
+   <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="Veći trougao sa stranicama 12, 9 i 18 i manji sličan trougao sa stranicama 8, 6 i 12">
+     <polygon points="20,150 200,150 92.5,96.7" fill="var(--soft)" class="p" stroke-width="3"/>
+     <polygon points="240,150 360,150 288.3,114.4" fill="var(--soft)" class="r" stroke-width="3"/>
+     <text x="80" y="176" class="tp">c = 18</text>
+     <text x="8" y="112" class="tp">b = 9</text>
+     <text x="150" y="112" class="tp">a = 12</text>
+     <text x="270" y="176" class="tr">c₁ = 12</text>
+     <text x="216" y="122" class="tr">b₁ = 6</text>
+     <text x="328" y="122" class="tr">a₁ = 8</text>
+     <text x="70" y="30">ABC</text><text x="262" y="66">A₁B₁C₁</text>
+    </svg>
+    <figcaption>Levo zadati trougao, desno onaj koji tražimo (obim 26 cm).</figcaption>
+   </figure>
+  </div>
+
+  <h3 style="margin-top:28px">Primer: a = 12 cm, b = 9 cm, c = 18 cm, obim sličnog trougla O₁ = 26 cm</h3>
+  <ol class="steps">
+   <li>Saberi stranice da dobiješ obim prvog trougla: <span class="f">O = 12 + 9 + 18 = 39 cm</span><span class="how"><b>Kako se računa:</b> 12 + 9 = 21, pa 21 + 18 = 39.</span></li>
+   <li>Nađi k tako što podeliš obime: <span class="f">k = O : O₁ = <span class="fr"><span>39</span><span>26</span></span> = <span class="fr"><span>3</span><span>2</span></span></span> <span class="how"><b>Kako se skraćuje:</b> traži broj kojim možeš da podeliš i gornji i donji broj. Ovde je to 13: 39 : 13 = 3 i 26 : 13 = 2. Zato je 39/26 = 3/2.<br>k = 3/2 znači da je prvi trougao 1,5 puta veći od drugog.</span></li>
+   <li>Svaku stranicu podeli sa k. Deliti sa <span class="fr"><span>3</span><span>2</span></span> je isto što i pomnožiti sa <span class="fr"><span>2</span><span>3</span></span>:<br>
+    <span class="f">a₁ = <span class="fr"><span>12 · 2</span><span>3</span></span> = 8 cm</span> &nbsp; <span class="f">b₁ = <span class="fr"><span>9 · 2</span><span>3</span></span> = 6 cm</span> &nbsp; <span class="f">c₁ = <span class="fr"><span>18 · 2</span><span>3</span></span> = 12 cm</span><span class="how"><b>Kako se množi sa 2/3:</b> prvo podeli sa 3, pa pomnoži sa 2.<br>a₁: 12 : 3 = 4, pa 4 · 2 = 8<br>b₁: 9 : 3 = 3, pa 3 · 2 = 6<br>c₁: 18 : 3 = 6, pa 6 · 2 = 12</span></li>
+  </ol>
+  <p><span class="ok">Provera:</span> 8 + 6 + 12 = 26 cm, tačno koliko je zadato.</p>
+  <div class="box"><p>Ako je novi trougao veći, k ispadne manji od 1 i stranice porastu. Koraci su potpuno isti.</p></div>
+ </div>
+</section>
+
+<section id="pravougli" class="band sec">
+ <div class="in">
+  <h2>4. Pravougli trougao i visina na hipotenuzu</h2>
+  <div class="two">
+   <figure>
+    <svg viewBox="0 0 360 230" role="img" aria-label="Pravougli trougao ABC sa pravim uglom kod C. Visina hc iz C pada u tačku D na hipotenuzi AB i deli je na q (od A do D) i p (od D do B).">
+     <polygon points="30,180 330,180 138,36" fill="var(--soft)" class="k" stroke-width="3"/>
+     <line x1="138" y1="36" x2="138" y2="180" class="r" stroke-width="3" stroke-dasharray="7 5"/>
+     <polyline points="138,166 152,166 152,180" fill="none" class="k" stroke-width="2"/>
+     <polyline points="128.4,48.8 141.2,58.4 150.8,45.6" fill="none" class="k" stroke-width="2"/>
+     <line x1="30" y1="200" x2="138" y2="200" class="p" stroke-width="3"/>
+     <line x1="138" y1="200" x2="330" y2="200" class="r" stroke-width="3"/>
+     <text x="76" y="224" class="tp">q</text><text x="228" y="224" class="tr">p</text>
+     <text x="14" y="186">A</text><text x="336" y="186">B</text><text x="130" y="26">C</text><text x="142" y="172" font-size="14">D</text>
+     <text x="62" y="100">b</text><text x="246" y="98">a</text>
+     <text x="146" y="120" class="tr">h<tspan font-size="12" dy="4">c</tspan></text>
+    </svg>
+    <figcaption>Hipotenuza c = AB je najduža stranica. Visina iz C je deli na q (kod A) i p (kod B).</figcaption>
+   </figure>
+   <div>
+    <p><b>Hipotenuza</b> c je najduža stranica, naspram pravog ugla. <b>Katete</b> a i b su dve kraće stranice. Visina <b>h<sub>c</sub></b> pada iz C na hipotenuzu i deli je na dva komada: <b>p</b> i <b>q</b>.</p>
+    <p>Kateta a i komad p su na istoj strani (kod B). Kateta b i komad q su kod A.</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:28px">Pet formula koje ti trebaju</h3>
+  <div class="rules">
+   <div><span class="f">h<sub>c</sub>² = p · q</span>visina na kvadrat = komad puta komad</div>
+   <div><span class="f">a² = c · p</span>kateta na kvadrat = cela hipotenuza puta komad uz tu katetu</div>
+   <div><span class="f">b² = c · q</span>isto, za drugu katetu</div>
+   <div><span class="f">c = p + q</span>dva komada zajedno daju hipotenuzu</div>
+   <div><span class="f">a² + b² = c²</span>Pitagorina teorema, za proveru</div>
+  </div>
+
+  <h3 style="margin-top:28px">Primer: h<sub>c</sub> = CD = 24 cm, AD = 18 cm. Koliki je obim?</h3>
+  <p><b>Prvo: šta je p, a šta q?</b> Pogledaj sliku iznad. AD ide od tačke A do tačke D, a to je komad kod A. Komad kod A se zove q. Znači <b>q = 18 cm</b>, a p ne znamo.</p>
+  <ol class="steps">
+   <li>Nađi p iz prve formule: <span class="f">24² = p · 18</span>, tj. <span class="f">576 = p · 18</span>, pa je <span class="f">p = 576 : 18 = 32 cm</span><span class="how"><b>Kako se računa 24²:</b> 24 · 24, u delovima: 24 · 20 = 480 i 24 · 4 = 96. Zajedno 576.<br><b>Kako se računa 576 : 18:</b> 18 · 30 = 540. Ostalo je 576 − 540 = 36. A 36 : 18 = 2. Zajedno 30 + 2 = 32.</span></li>
+   <li>Hipotenuza: <span class="f">c = p + q = 32 + 18 = 50 cm</span></li>
+   <li>Kateta a: <span class="f">a² = c · p = 50 · 32 = 1600</span>, pa je <span class="f">a = 40 cm</span> (jer je 40 · 40 = 1600)<span class="how"><b>Kako se računa 50 · 32:</b> 100 · 32 = 3200, a 50 je pola od 100, pa je pola od 3200 = 1600.</span></li>
+   <li>Kateta b: <span class="f">b² = c · q = 50 · 18 = 900</span>, pa je <span class="f">b = 30 cm</span> (jer je 30 · 30 = 900)<span class="how"><b>Kako se računa 50 · 18:</b> 100 · 18 = 1800, pola od toga je 900.</span></li>
+   <li>Obim: <span class="f">O = a + b + c = 40 + 30 + 50 = 120 cm</span></li>
+  </ol>
+  <p><span class="ok">Provera Pitagorom:</span> 30² + 40² = 900 + 1600 = 2500 = 50². Tačno.</p>
+
+  <div class="box">
+   <p><b>Kako se vadi koren?</b> Traži broj koji pomnožen sam sa sobom daje taj broj. Ako ne znaš napamet, rastavi ga na brojeve kojima znaš koren, kao u svesci: <span class="f">1600 = 25 · 4 · 16</span>, pa je koren <span class="f">5 · 2 · 4 = 40</span>.</p>
+   <p>Kvadrati koje je dobro znati:</p>
+   <div class="sq" id="sq"></div>
+  </div>
+ </div>
+</section>
+
+<section id="vezbaj" class="band sec">
+ <div class="in">
+  <h2>5. Vežbaj</h2>
+  <p>Prvo reši na papiru, pa tek onda klikni da vidiš rešenje.</p>
+  <div id="zad"></div>
+ </div>
+</section>
+
+<section id="pred-test" class="band sec">
+ <div class="in">
+  <h2>Pred test</h2>
+  <ol class="steps">
+   <li>Uvek nacrtaj sliku i upiši na nju brojeve iz teksta. Tako odmah vidiš šta je p, a šta q.</li>
+   <li>Napiši prvo šta je dato, a šta se traži, kao u svesci (a = 12 cm, a₁ = ?).</li>
+   <li>Prvo prepiši formulu sa slovima, pa tek onda umesto slova upiši brojeve.</li>
+   <li>Kod Talesa meri od vrha ugla. Komad do druge paralele je ceo krak, npr. 5 + x.</li>
+   <li>Na kraju proveri: zbir stranica mora da da zadati obim, a kod pravouglog trougla važi a² + b² = c².</li>
+   <li>Ne zaboravi jedinice (cm) u odgovoru.</li>
+   <li>Ako se zaglaviš, ne ostavljaj prazno: nacrtaj sliku, napiši šta je dato i formulu.</li>
+  </ol>
+ </div>
+</section>
+
+<footer class="band sec"><div class="in">Primeri iz poglavlja 2, 3 i 4 su zadaci iz sveske i sa papira za pripremu. Zadaci za vežbu su novi, sa istim koracima.</div></footer>
+
+<script>
+{
+const sq=[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,30,40,50];
+document.getElementById('sq').innerHTML=sq.map(n=>`<span>${n}² = ${n*n}</span>`).join('');
+
+const z=[
+ {t:'Talesova teorema',q:'Na levom kraku je od vrha do prve paralele 4 cm, a zatim još x do druge paralele. Prva paralela je 6 cm, druga 9 cm. Koliko je x?',
+  a:['Proporcija: 4/(4 + x) = 6/9','Unakrsno: 6 · (4 + x) = 4 · 9 = 36','4 + x = 36 : 6 = 6','x = 6 − 4 = <b>2 cm</b>']},
+ {t:'Talesova teorema',q:'Od vrha do prve paralele je 3 cm, a od prve do druge paralele još 2 cm. Prva paralela je 6 cm. Kolika je druga paralela y?',
+  a:['Od vrha do druge paralele: 3 + 2 = 5 cm','Proporcija: 3/5 = 6/y','Unakrsno: 3 · y = 5 · 6 = 30','y = 30 : 3 = <b>10 cm</b>']},
+ {t:'Slični trouglovi',q:'Stranice trougla su a = 6 cm, b = 8 cm i c = 10 cm. Obim sličnog trougla je 48 cm. Odredi njegove stranice.',
+  a:['O = 6 + 8 + 10 = 24 cm','k = O : O₁ = 24/48 = 1/2','Deliti sa 1/2 znači pomnožiti sa 2: a₁ = 12 cm, b₁ = 16 cm, c₁ = 20 cm','Provera: 12 + 16 + 20 = 48 cm']},
+ {t:'Slični trouglovi',q:'Stranice trougla su a = 10 cm, b = 15 cm i c = 20 cm. Obim sličnog trougla je 18 cm. Odredi njegove stranice.',
+  a:['O = 10 + 15 + 20 = 45 cm','k = 45/18 = 5/2 (skrati sa 9)','Pomnoži svaku stranicu sa 2/5: a₁ = 4 cm, b₁ = 6 cm, c₁ = 8 cm','Provera: 4 + 6 + 8 = 18 cm']},
+ {t:'Pravougli trougao',q:'Visina na hipotenuzu deli hipotenuzu na odsečke p = 9 cm i q = 16 cm. Izračunaj h<sub>c</sub>, a, b i obim.',
+  a:['h<sub>c</sub>² = p · q = 9 · 16 = 144, pa je h<sub>c</sub> = 12 cm','c = 9 + 16 = 25 cm','a² = c · p = 25 · 9 = 225, pa je a = 15 cm','b² = c · q = 25 · 16 = 400, pa je b = 20 cm','O = 15 + 20 + 25 = <b>60 cm</b> (provera: 225 + 400 = 625 = 25²)']},
+ {t:'Pravougli trougao',q:'Hipotenuzina visina je h<sub>c</sub> = CD = 12 cm, a odsečak AD = 9 cm. Izračunaj obim trougla.',
+  a:['AD je kod A, znači q = 9 cm','12² = p · 9, tj. 144 = 9p, pa je p = 16 cm','c = 16 + 9 = 25 cm','a² = 25 · 16 = 400, a = 20 cm; b² = 25 · 9 = 225, b = 15 cm','O = 20 + 15 + 25 = <b>60 cm</b>']},
+ {t:'Tačke',q:'Da li su temena trougla ABC kolinearne tačke?',
+  a:['Ne. Temena trougla ne leže na istoj pravoj, pa su <b>nekolinearne</b>. Da su na istoj pravoj, ne bi bilo trougla.']}
+];
+document.getElementById('zad').innerHTML=z.map((x,i)=>`<details id="z${i+1}"><summary><b>Zadatak ${i+1}</b> (${x.t}): ${x.q}</summary><div class="ans"><ol class="steps">${x.a.map(s=>`<li>${s}</li>`).join('')}</ol></div></details>`).join('');
+}
+</script>
+</body>
+</html>
