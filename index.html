@@ -74,6 +74,11 @@ summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
 summary b{color:var(--pen)}
 details[open] summary{border-bottom:1px dashed var(--line);margin-bottom:10px}
 details .ans{padding-bottom:14px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 1.4em}
+.recipes>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.recipes h3{color:var(--red)}
+.recipes ol{margin:0;padding-left:1.3em}.recipes li{margin:0 0 8px}
+.ex{display:block;color:var(--mute);font-size:15px}
 .sec{border-top:1px solid var(--line)}
 .how{display:block;font-size:15px;color:var(--mute);margin-top:6px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
 .how b{color:var(--ink)}
@@ -94,6 +99,7 @@ footer{color:var(--mute);font-size:15px}
   <div>
    <h1>Sličnost trouglova: priprema za test</h1>
    <p class="lead">Sve što treba za sutra, na jednom mestu, od same nule. Prvo nauči nekoliko reči, pa vidi kako da prepoznaš koji je zadatak. Svaki primer je rešen korak po korak, a svaki račun je razložen na male delove (piše „Kako se računa“).</p>
+   <p><b>Malo vremena? Kreni od dela „Nauči napamet“ odmah ispod ceduljice.</b></p>
    <p>Na kraju su zadaci za vežbu. Reši ih na papiru, pa tek onda otvori rešenje. Ceduljica desno (ili ispod, na telefonu) ima sve formule, pa se vrati na nju kad god zapneš.</p>
   </div>
   <div class="sheet" aria-label="Ceduljica sa svim formulama">
@@ -115,10 +121,76 @@ footer{color:var(--mute);font-size:15px}
 </header>
 
 <nav class="nav" aria-label="Delovi lekcije"><div class="scroll">
- <a href="#osnove">Pre svega</a><a href="#tacke">Tačke i prave</a><a href="#tales">Talesova teorema</a><a href="#slicni">Slični trouglovi</a><a href="#pravougli">Pravougli trougao</a><a href="#vezbaj">Vežbaj</a><a href="#pred-test">Pred test</a>
+ <a href="#napamet">Nauči napamet</a><a href="#osnove">Pre svega</a><a href="#tacke">Tačke i prave</a><a href="#tales">Talesova teorema</a><a href="#slicni">Slični trouglovi</a><a href="#pravougli">Pravougli trougao</a><a href="#vezbaj">Vežbaj</a><a href="#pred-test">Pred test</a>
 </div></nav>
 
-<section id="osnove" class="band">
+<section id="napamet" class="band">
+ <div class="in">
+  <h2>Nauči napamet</h2>
+  <p>Svaki zadatak se rešava uvek istim koracima. Nauči korake kao pesmicu i samo ubaci brojeve iz zadatka. Objašnjenja su niže na stranici, ako zatrebaju.</p>
+  <div class="recipes">
+   <div>
+    <h3>1. Kolinearne tačke</h3>
+    <p>Nauči rečenicu od reči do reči:</p>
+    <p><b>Kolinearne tačke su tačke koje pripadaju istoj pravoj, na primer A, B i C na pravoj p. Nekolinearne tačke ne pripadaju istoj pravoj, na primer temena trougla.</b></p>
+   </div>
+   <div>
+    <h3>2. U preseku kojih pravih je tačka</h3>
+    <ol>
+     <li>Stavi prst na tačku.</li>
+     <li>Pročitaj imena dve prave koje prolaze kroz nju.</li>
+     <li>Napiši: <b>Tačka D je u preseku pravih a i b.</b></li>
+    </ol>
+   </div>
+   <div>
+    <h3>3. Talesova teorema (traži se x)</h3>
+    <ol>
+     <li><span class="f">ceo krak = komad · velika paralela : mala paralela</span><span class="ex">5 · 7,5 : 6 = 6,25</span></li>
+     <li><span class="f">x = ceo krak − komad</span><span class="ex">6,25 − 5 = 1,25</span></li>
+    </ol>
+    <p>Pesmica: <b>„malo puta veliko, podeljeno malim, pa oduzmi“</b>.</p>
+    <p class="ex">Ako se traži velika paralela: mala paralela · ceo krak : komad.</p>
+   </div>
+   <div>
+    <h3>4. Slični trouglovi</h3>
+    <ol>
+     <li>Saberi tri stranice, to je O.<span class="ex">12 + 9 + 18 = 39</span></li>
+     <li><span class="f">k = O : O₁</span>, pa skrati razlomak.<span class="ex">39/26 = 3/2</span></li>
+     <li>Svaku stranicu podeli gornjim brojem i pomnoži donjim.<span class="ex">12 : 3 · 2 = 8, &nbsp;9 : 3 · 2 = 6, &nbsp;18 : 3 · 2 = 12</span></li>
+     <li>Proveri: nove stranice sabrane daju O₁.<span class="ex">8 + 6 + 12 = 26</span></li>
+    </ol>
+   </div>
+   <div>
+    <h3>5. Pravougli trougao sa visinom</h3>
+    <ol>
+     <li>AD je kod A, to je <b>q</b>. BD je <b>p</b>.</li>
+     <li><span class="f">p = h² : q</span><span class="ex">24 · 24 : 18 = 576 : 18 = 32</span></li>
+     <li><span class="f">c = p + q</span><span class="ex">32 + 18 = 50</span></li>
+     <li><span class="f">a = √(c · p)</span><span class="ex">√(50 · 32) = √1600 = 40</span></li>
+     <li><span class="f">b = √(c · q)</span><span class="ex">√(50 · 18) = √900 = 30</span></li>
+     <li><span class="f">O = a + b + c</span><span class="ex">40 + 30 + 50 = 120 cm</span></li>
+    </ol>
+   </div>
+  </div>
+  <div class="two">
+   <div class="box">
+    <p><b>Kako da vežbaš večeras</b></p>
+    <ol>
+     <li>Napiši svih pet recepata napamet na prazan papir.</li>
+     <li>Uporedi sa ovom stranom i ispravi greške. Ponavljaj dok ne bude tačno 2 do 3 puta zaredom.</li>
+     <li>Reši zadatke iz dela „Vežbaj“ koristeći samo recepte.</li>
+     <li>Na testu, pre svega ostalog, napiši recepte sa strane dok su ti sveži u glavi.</li>
+    </ol>
+   </div>
+   <div class="warn">
+    <p><b>Ako zadatak izgleda drugačije:</b> nađi formulu u kojoj ne znaš samo jedno slovo, ubaci brojeve i izračunaj to slovo.</p>
+    <p>Računanje je mesto gde se najčešće greši. Spisak kvadrata (do 50² = 2500) je u delu „Pravougli trougao“.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="osnove" class="band sec">
  <div class="in">
   <h2>0. Pre svega</h2>
   <h3>Reči koje moraš da znaš</h3>
