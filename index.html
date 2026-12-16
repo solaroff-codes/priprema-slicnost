@@ -136,7 +136,7 @@ footer{color:var(--mute);font-size:15px}
 </header>
 
 <nav class="nav" aria-label="Delovi lekcije"><div class="scroll">
- <a href="#napamet">Nauči napamet</a><a href="#pitaj" id="navpitaj" hidden>Pitaj Claude</a><a href="#osnove">Pre svega</a><a href="#tacke">Tačke i prave</a><a href="#tales">Talesova teorema</a><a href="#slicni">Slični trouglovi</a><a href="#pravougli">Pravougli trougao</a><a href="#vezbaj">Vežbaj</a><a href="#pred-test">Pred test</a>
+ <a href="#napamet">Nauči napamet</a><a href="#pitaj" id="navpitaj">Pitaj Claude</a><a href="#osnove">Pre svega</a><a href="#tacke">Tačke i prave</a><a href="#tales">Talesova teorema</a><a href="#slicni">Slični trouglovi</a><a href="#pravougli">Pravougli trougao</a><a href="#vezbaj">Vežbaj</a><a href="#pred-test">Pred test</a>
 </div></nav>
 
 <section id="napamet" class="band">
@@ -205,11 +205,19 @@ footer{color:var(--mute);font-size:15px}
  </div>
 </section>
 
-<section id="pitaj" class="band sec" hidden>
+<section id="pitaj" class="band sec">
  <div class="in">
   <h2>Pitaj Claude</h2>
   <p>Ne razumeš nešto? Napiši pitanje svojim rečima, kao da pitaš druga. Možeš i da slikaš zadatak iz sveske.</p>
-  <div class="chat">
+  <div class="box" id="pitaj-off">
+   <p><b>Za pitanja ti treba nalog na Claude-u.</b> Ovo se radi samo jednom:</p>
+   <ol>
+    <li>Napravi nalog preko ove pozivnice (uz nju dobijaš propusnicu): <a href="https://claude.ai/referral/gHaf00CqbQ?s=claude_ai">Napravi nalog na claude.ai</a></li>
+    <li>Prijavi se, pa otvori ovu lekciju na Claude-u: <a href="https://claude.ai/artifact/9pH1ufnMStgMAFWL9v7aPW">Otvori lekciju sa pitanjima</a></li>
+    <li>Tamo će se na ovom mestu pojaviti polje za pitanja.</li>
+   </ol>
+  </div>
+  <div class="chat" id="pitaj-on" hidden>
    <div class="log" id="log" aria-live="polite"></div>
    <div class="chips" id="chips"></div>
    <form id="askf" class="ask">
@@ -512,7 +520,7 @@ $('photo').addEventListener('change',()=>{img=$('photo').files[0]||null;$('pinfo
  if(!window.claude||!window.claude.use)return;
  try{S=await window.claude.use('sample')}catch(e){S=null}
  if(!S)return;
- $('pitaj').hidden=false;$('navpitaj').hidden=false;
+ $('pitaj-on').hidden=false;$('pitaj-off').hidden=true;
  try{if((await S.limits()).images)$('photoL').hidden=false}catch(e){}
  add('ai','Zdravo! Pitaj me bilo šta o ovoj lekciji. Objasniću ti polako, korak po korak.');
  $('chips').innerHTML=['Ne razumem unakrsno množenje','Kako da znam šta je p, a šta q?','Daj mi jedan lak zadatak za vežbu'].map(c=>'<button type="button" class="chip">'+c+'</button>').join('');
