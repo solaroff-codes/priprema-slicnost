@@ -79,6 +79,21 @@ details .ans{padding-bottom:14px}
 .recipes h3{color:var(--red)}
 .recipes ol{margin:0;padding-left:1.3em}.recipes li{margin:0 0 8px}
 .ex{display:block;color:var(--mute);font-size:15px}
+[hidden]{display:none!important}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.log{display:grid;gap:10px;max-height:60vh;overflow:auto;margin-bottom:12px}
+.msg{padding:10px 14px;border-radius:10px;white-space:pre-wrap;max-width:92%}
+.me{background:var(--pen);color:var(--card);justify-self:end}
+.ai{background:var(--soft);justify-self:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font:600 15px Nunito,sans-serif;cursor:pointer}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.ask textarea{font:16px/1.4 Nunito,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;resize:vertical}
+.ask button,.pic{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--red);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+.ask button:disabled{opacity:.5}
+.pic{display:inline-flex;align-items:center;background:var(--soft);color:var(--ink);border:1px solid var(--line);margin-top:10px}
+:is(.chip,.ask button,.pic,.ask textarea):focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+#pinfo{font-size:15px;color:var(--mute);margin-left:10px}
 .sec{border-top:1px solid var(--line)}
 .how{display:block;font-size:15px;color:var(--mute);margin-top:6px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
 .how b{color:var(--ink)}
@@ -121,7 +136,7 @@ footer{color:var(--mute);font-size:15px}
 </header>
 
 <nav class="nav" aria-label="Delovi lekcije"><div class="scroll">
- <a href="#napamet">Nauči napamet</a><a href="#osnove">Pre svega</a><a href="#tacke">Tačke i prave</a><a href="#tales">Talesova teorema</a><a href="#slicni">Slični trouglovi</a><a href="#pravougli">Pravougli trougao</a><a href="#vezbaj">Vežbaj</a><a href="#pred-test">Pred test</a>
+ <a href="#napamet">Nauči napamet</a><a href="#pitaj" id="navpitaj" hidden>Pitaj Claude</a><a href="#osnove">Pre svega</a><a href="#tacke">Tačke i prave</a><a href="#tales">Talesova teorema</a><a href="#slicni">Slični trouglovi</a><a href="#pravougli">Pravougli trougao</a><a href="#vezbaj">Vežbaj</a><a href="#pred-test">Pred test</a>
 </div></nav>
 
 <section id="napamet" class="band">
@@ -186,6 +201,22 @@ footer{color:var(--mute);font-size:15px}
     <p><b>Ako zadatak izgleda drugačije:</b> nađi formulu u kojoj ne znaš samo jedno slovo, ubaci brojeve i izračunaj to slovo.</p>
     <p>Računanje je mesto gde se najčešće greši. Spisak kvadrata (do 50² = 2500) je u delu „Pravougli trougao“.</p>
    </div>
+  </div>
+ </div>
+</section>
+
+<section id="pitaj" class="band sec" hidden>
+ <div class="in">
+  <h2>Pitaj Claude</h2>
+  <p>Ne razumeš nešto? Napiši pitanje svojim rečima, kao da pitaš druga. Možeš i da slikaš zadatak iz sveske.</p>
+  <div class="chat">
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="chips" id="chips"></div>
+   <form id="askf" class="ask">
+    <textarea id="q" rows="2" aria-label="Tvoje pitanje" placeholder="Npr. Kako da znam šta je p, a šta q?"></textarea>
+    <button id="send" type="submit">Pošalji</button>
+   </form>
+   <label class="pic" id="photoL" hidden>Dodaj sliku zadatka<input type="file" id="photo" accept="image/*" hidden></label><span id="pinfo"></span>
   </div>
  </div>
 </section>
@@ -444,6 +475,48 @@ const z=[
   a:['Ne. Temena trougla ne leže na istoj pravoj, pa su <b>nekolinearne</b>. Da su na istoj pravoj, ne bi bilo trougla.']}
 ];
 document.getElementById('zad').innerHTML=z.map((x,i)=>`<details id="z${i+1}"><summary><b>Zadatak ${i+1}</b> (${x.t}): ${x.q}</summary><div class="ans"><ol class="steps">${x.a.map(s=>`<li>${s}</li>`).join('')}</ol></div></details>`).join('');
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const CTX="Ti si strpljiv nastavnik matematike. Pomažeš učeniku osnovne škole (7. razred, Srbija) koji je jako slab u matematici i sutra ima test iz sličnosti trouglova.\nPravila za odgovor:\n- Piši na srpskom, latinicom.\n- Piši vrlo jednostavno, kratkim rečenicama, kao da objašnjavaš detetu. Bez stručnih reči koje nisu objašnjene.\n- Rešavaj korak po korak i svaki račun razloži na male delove (npr. 37,5 : 6 = prvo 36 : 6 = 6, ostane 1,5, pa 1,5 : 6 = 0,25).\n- Formule piši običnim tekstom: · za puta, : za podeljeno, ² za kvadrat, √ za koren, decimalni zarez (6,25). Bez LaTeX-a, bez zvezdica, bez tabela, bez naslova sa #.\n- Budi kratak: najviše 10 do 12 redova, osim ako rešavaš ceo zadatak.\n- Koristi iste oznake i recepte kao lekcija ispod. Ako pita nešto van ove teme, kratko odgovori i vrati ga na gradivo.\n- Ako pošalje sliku zadatka, prvo napiši šta je dato i šta se traži, pa reši po receptu.\n- Ako ne vidiš dobro sliku ili nisi siguran, reci to i zamoli ga da prepiše brojeve.\n\nLekcija (recepti koje učenik uči napamet):\n1. Kolinearne tačke su tačke koje pripadaju istoj pravoj (npr. A, B, C na pravoj p). Nekolinearne ne pripadaju istoj pravoj (npr. temena trougla). Dve tačke su uvek kolinearne.\n2. Presek pravih: tačka kroz koju prolaze obe prave. Odgovor: \"Tačka D je u preseku pravih a i b\", piše se a ∩ b = {D}.\n3. Talesova teorema (ugao presečen sa dve paralelne prave): (od vrha do 1. paralele) / (od vrha do 2. paralele) = (1. paralela) / (2. paralela). Uvek se meri od vrha. Primer: 5/(5 + x) = 6/7,5, unakrsno 6 · (5 + x) = 5 · 7,5 = 37,5, 5 + x = 6,25, x = 1,25. Recept: ceo krak = komad · velika paralela : mala paralela, pa x = ceo krak − komad.\n4. Slični trouglovi: a/a₁ = b/b₁ = c/c₁ = O/O₁ = k. Primer: a = 12, b = 9, c = 18 cm, O₁ = 26 cm. O = 39, k = 39/26 = 3/2, a₁ = 12 : 3 · 2 = 8, b₁ = 6, c₁ = 12 cm. Provera: 8 + 6 + 12 = 26.\n5. Pravougli trougao ABC, prav ugao kod C, hipotenuza c = AB, katete a = BC i b = AC. Visina hc iz C pada u D na AB. q = AD (kod A, uz katetu b), p = DB (kod B, uz katetu a). Formule: hc² = p · q, a² = c · p, b² = c · q, c = p + q, a² + b² = c² (Pitagora). Primer: hc = 24, AD = q = 18: p = 576 : 18 = 32, c = 50, a = √1600 = 40, b = √900 = 30, O = 120 cm.\nObim: O = a + b + c.";
+let hist=[],img=null,busy=false,S=null;
+const add=(c,t)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e9;return d};
+async function send(){
+ const t=$('q').value.trim();
+ if(busy||!S||(!t&&!img))return;
+ busy=true;$('send').disabled=true;
+ const q=t||'Reši mi ovaj zadatak sa slike, korak po korak.';
+ add('me',q+(img?' (sa slikom)':''));
+ $('q').value='';
+ hist.push({role:'user',content:q});
+ let m=hist.slice(-12);
+ while(m.length&&m[0].role!=='user')m.shift();
+ m=m.map((x,i)=>i===0?{role:'user',content:CTX+'\n\nPitanje učenika:\n'+x.content}:x);
+ const box=add('ai','Razmišljam...');
+ const o={cache:false,onText:({text})=>{box.textContent=text;$('log').scrollTop=1e9}};
+ if(img)o.images=[img];
+ try{const r=await S(m,o);box.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+ catch(e){hist.pop();const c=e&&e.code;box.textContent=c==='rate_limited'?'Previše pitanja odjednom. Sačekaj minut pa probaj ponovo.':c==='not_granted'?'Ovde pitanja nisu dozvoljena.':'Nešto nije uspelo. Probaj ponovo.'}
+ img=null;$('photo').value='';$('pinfo').textContent='';
+ busy=false;$('send').disabled=false;
+}
+$('askf').addEventListener('submit',e=>{e.preventDefault();send()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){$('q').value=b.textContent;send()}});
+const H=window.claude&&window.claude.hot;
+if(H){H.snapshot(()=>({hist,q:$('q').value}));if(H.ready)H.ready(d=>{if(d&&Array.isArray(d.hist)){hist=d.hist;hist.forEach(x=>add(x.role==='user'?'me':'ai',x.content))}if(d&&d.q)$('q').value=d.q})}
+$('photo').addEventListener('change',()=>{img=$('photo').files[0]||null;$('pinfo').textContent=img?'Slika je dodata.':''});
+(async()=>{
+ if(!window.claude||!window.claude.use)return;
+ try{S=await window.claude.use('sample')}catch(e){S=null}
+ if(!S)return;
+ $('pitaj').hidden=false;$('navpitaj').hidden=false;
+ try{if((await S.limits()).images)$('photoL').hidden=false}catch(e){}
+ add('ai','Zdravo! Pitaj me bilo šta o ovoj lekciji. Objasniću ti polako, korak po korak.');
+ $('chips').innerHTML=['Ne razumem unakrsno množenje','Kako da znam šta je p, a šta q?','Daj mi jedan lak zadatak za vežbu'].map(c=>'<button type="button" class="chip">'+c+'</button>').join('');
+})();
 }
 </script>
 </body>
